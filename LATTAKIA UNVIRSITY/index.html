@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جامعة اللاذقية _ university lattakia</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="body1">
+    <header>
+        <img src="latakia.jpg" alt-="">
+        <h1>Welcome in Lattakia University   -    مرحبا بكم في جامعة اللاذقية </h1>
+         <img src="شعار سوريا.png" alt-="">
+      </header>
+      <div class="container">
+        <hr>
+        <h2>Welcome to the Student Portal - University of Lattakia</h2>
+        <h4>Please fill in the required fields to be able to log in.</h4>
+        <hr>
+        <form id="studentForm">
+            <div>
+                <label>Name 👤: </label>
+                <input type ="text" id="firstName"placeholder="Enter YourName" required>
+            </div>
+            <br>
+            <br>
+             <div>
+                <label>Last Name 👤 : </label>
+                <input type ="text" id="lastName" placeholder="Enter lastname" required>
+            </div>
+            <br>
+            <br>
+             <div>
+                <label> Father Name 👤 : </label>
+                <input type ="text" id="father"placeholder="Enter FatherName" required>
+            </div>
+            <br>
+            <br>
+             <div>
+                <label>Mother Name 👤 : </label>
+                <input type ="text" id="mother"placeholder="Enter MotherName" required>
+            </div>
+            <br>
+            <br>
+             <div>
+                <label >University Number 🗒: </label>
+                <input typr="text" id="studentid"min="10000"max="99999"placeholder=" Enter UniversityNumber" required>
+            </div>
+            <br>
+            <br>
+                <div>
+                <label> Major you 🎓: </label>
+                <input type="text" id="major" placeholder="Enter Major">
+                </div>
+                <br>
+                <br>
+                <div>
+                    <label>acadmic Year 🎓 : </label>
+                <input type="text" id="year" placeholder="Enter year ">
+            </div>
+            <br>
+            <br>
+              <button type="button"onclick="saveData()"> log in </button>
+        </form>
+      </div>
+      <script>
+    /*
+             window.addEventListener("DOMContentLoaded", () => {
+      const fields = ["firstName", "lastName", "father", "mother", "studentid", "major", "year"];
+      fields.forEach(field => {
+        const value = localStorage.getItem(field);
+        if(value) {
+          document.getElementById(field).value = value;
+        }
+      });
+
+    });
+    */
+   window.addEventListener("DOMContentLoaded", () => {
+  const fields = ["firstName", "lastName", "father", "mother", "studentId", "major", "year"];
+  
+  // عرض البيانات
+  fields.forEach(field => {
+    document.getElementById(field).textContent = localStorage.getItem(field);
+  });
+
+  // مسح البيانات من LocalStorage بحيث الصفحة الأولى تكون فارغة
+  localStorage.clear();
+});
+
+    // حفظ البيانات والانتقال إلى صفحة البطاقة
+    function saveData() {
+        const firstName = document.getElementById("firstName").value;
+  const studentId = document.getElementById("studentid").value;
+
+   if(firstName==="") {
+    alert("املأ الحقول ل تتمكن من التسجيل ");
+    return; // يمنع الانتقال للصفحة التالية
+  }
+
+  // التحقق من الرقم الجامعي (5 أرقام)
+  if(studentId.length !== 5) {
+    alert("الرقم الجامعي يجب أن يتكون من 5 أرقام فقط!");
+    return; // يمنع الانتقال للصفحة التالية
+  }
+
+  const fields = ["firstName", "lastName", "father", "mother", "studentid", "major", "year"];
+  
+  // حفظ البيانات مؤقتًا في LocalStorage
+  fields.forEach(field => {
+    const value = document.getElementById(field).value;
+    localStorage.setItem(field, value);
+  });
+
+  // مسح الحقول في الصفحة الأولى
+  fields.forEach(field => {
+    document.getElementById(field).value = "";
+  });
+
+  // الانتقال لصفحة البطاقة
+  window.location.href = "latak.html";
+}
+  </script>
+</body>
+</html>
